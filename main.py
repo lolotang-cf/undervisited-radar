@@ -5,7 +5,7 @@ Reads one snapshot of Roblox game records and writes the ranked shortlist
 of eligible games (< 25,000 visits) most likely to pass 100,000 visits
 within the following 30 days.
 
-Method (fitted on the 12 public practice snapshots; see README.md):
+Method (fitted on the 12 public practice snapshots):
   1. Week kind from the platform drift: the median last-7/first-7 daily
      ratio over the established (>= 25k visits) games. Viral weeks drift
      up (~1.2), normal weeks are flat (~1.0), quiet weeks drift down
@@ -232,7 +232,7 @@ def _score(snapshot):
         return []
     if time.time() - _T0 > _BUDGET:
         # Pathological input: fall back to the logistic order alone.
-        scored.sort(key=lambda t: -t[1])
+        scored.sort(key=lambda t: (-t[1], t[0]))
         return [gid for gid, _, _ in scored[:k]]
     order_log = sorted(range(len(scored)), key=lambda i: -scored[i][1])
     order_rid = sorted(range(len(scored)), key=lambda i: -scored[i][2])

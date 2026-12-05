@@ -66,7 +66,7 @@ and no program can catch them.
 - Time-split backtest (train on the 7 snapshots dated 2025, test on
   the 5 dated 2026, no look-ahead): 32/40 at the 0.4 bar, including
   both no-breakout weeks correctly answered with an empty list.
-- Worst single-case wall time 0.16 s (cap 2 s); two runs write
+- Worst single-case wall time 0.14 s (cap 2 s); two runs write
   byte-identical output; edge cases (empty snapshot, no eligible
   games, malformed JSON, 340-game snapshot) all exit 0 with valid JSON.
 
